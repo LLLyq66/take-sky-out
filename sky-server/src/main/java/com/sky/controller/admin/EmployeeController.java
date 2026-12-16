@@ -89,9 +89,46 @@ public class EmployeeController {
      * @return
      */
     @GetMapping("/page")
-    public Result<PageResult> page(@RequestBody EmployeePageQueryDTO employeePageQueryDTO) {
+    public Result<PageResult> page( EmployeePageQueryDTO employeePageQueryDTO) {
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
 
         return Result.success(pageResult);
+    }
+
+    /**
+     * 启用/停用员工
+     *
+     * @param id
+     * @param status
+     * @return
+     */
+    @PostMapping("/{status}/{status}")
+    public Result startOrStop(long id, @PathVariable Integer status) {
+        employeeService.startOrStop(id, status);
+        return Result.success();
+    }
+
+    /**
+     * 根据id查询员工
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public Result<Employee> getById(@PathVariable Long id) {
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    /**
+     * 编辑员工信息
+     *
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping()
+    public Result update(@RequestBody EmployeeDTO employeeDTO) {
+        employeeService.update(employeeDTO);
+        return Result.success();
     }
 }
