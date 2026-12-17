@@ -36,6 +36,9 @@
                     <if test="createUser != null">
                         create_user = #{createUser},
                     </if>
+                    <if test="position != null">
+                        position = #{position},
+                    </if>
 
                    </set>
         where
